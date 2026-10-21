@@ -1,0 +1,103 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: insurance
+      POSTGRES_PASSWORD: insurance
+      POSTGRES_DB: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U insurance"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg2://insurance:insurance@postgres:5432/insurance_db
+      JWT_SECRET: change-me-in-production
+      JWT_ALGORITHM: HS256
+      LOG_LEVEL: INFO
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8001:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  claims-service:
+    build:
+      context: .
+      dockerfile: services/claims-service/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg2://insurance:insurance@postgres:5432/insurance_db
+      JWT_SECRET: change-me-in-production
+      REDIS_URL: redis://redis:6379/0
+      UPLOAD_DIR: /app/uploads
+      LOG_LEVEL: INFO
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8002:8000"
+    volumes:
+      - claim_uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: services/notification-service/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg2://insurance:insurance@postgres:5432/insurance_db
+      JWT_SECRET: change-me-in-production
+      REDIS_URL: redis://redis:6379/0
+      LOG_LEVEL: INFO
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8003:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:8000
+      CLAIMS_SERVICE_URL: http://claims-service:8000
+      NOTIFICATION_SERVICE_URL: http://notification-service:8000
+      LOG_LEVEL: INFO
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      - auth-service
+      - claims-service
+      - notification-service
+
+volumes:
+  postgres_data:
+  claim_uploads:
