@@ -1,0 +1,90 @@
+{
+  "status": "needs_input",
+  "summary": "Investigated ZF-48, but the only request supplied is the title “Test-POC.” Repository and context searches found no linked ticket, attachment, defect, or acceptance behavior.",
+  "questions": [
+    {
+      "id": "requested-outcome",
+      "text": "What exact behavior or outcome should this POC demonstrate for users or operators?",
+      "options": [],
+      "why": "The target behavior is required to identify affected code and determine whether this is a feature, test, or defect fix.",
+      "kind": "decision"
+    },
+    {
+      "id": "target-area",
+      "text": "Which area should be changed: the frontend, API gateway, auth service, claims service, notification service, or another component?",
+      "options": [
+        "Frontend",
+        "API gateway",
+        "Auth service",
+        "Claims service",
+        "Notification service",
+        "Unsure"
+      ],
+      "why": "This determines the implementation blast radius and relevant tests.",
+      "kind": "decision"
+    },
+    {
+      "id": "acceptance-criteria",
+      "text": "What acceptance criterion would prove the POC works, including the concrete input and expected result?",
+      "options": [],
+      "why": "A measurable scenario is needed to produce a checked story instead of guessing.",
+      "kind": "decision"
+    },
+    {
+      "id": "missing-ticket",
+      "text": "Is there a linked ticket or attachment containing additional requirements, or should the ticket text be restored?",
+      "options": [],
+      "why": "The current context contains no linked ticket or attachment, so requirements may be missing from this work item.",
+      "kind": "context_request"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".zerovity/out/triage.md",
+      "type": "triage"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "search",
+      "command": "rg -n 'Test-POC|ZF-48|Payout' .",
+      "exitCode": 0,
+      "note": "No ticket or implementation references found; the repository search only matched instruction text or context entries."
+    },
+    {
+      "type": "note",
+      "note": "The code graph brief and code graph tools were unavailable, so repository files and README were used for fallback evidence."
+    }
+  ],
+  "repos": [
+    {
+      "repo": "nirajameta/digital-claims-app",
+      "changed": true,
+      "validation": "skipped",
+      "note": "Added only the triage artifact and result JSON; no production code or tests changed."
+    }
+  ],
+  "recommendation": "revise",
+  "findings": [
+    {
+      "severity": "high",
+      "file": ".zerovity/context/CONTEXT.md",
+      "text": "No requested behavior, acceptance criteria, linked ticket, or attachment is available for ZF-48."
+    }
+  ],
+  "triage": {
+    "complexity": "M",
+    "risk": "medium",
+    "skipSpec": false
+  },
+  "pathsTouched": [],
+  "testCoverage": {
+    "run": [],
+    "skipped": [
+      {
+        "test": "All repository tests",
+        "reason": "No implementation or defect target was specified, and no production code was changed."
+      }
+    ]
+  }
+}
