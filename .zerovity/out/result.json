@@ -1,0 +1,88 @@
+{
+  "status": "needs_input",
+  "summary": "I found the Insurance-POC repository and mapped its main claim submission flow, but ZF-31 has no ticket body, linked ticket, attachment, or acceptance criteria in the provided context. The exact requested outcome is therefore unknown, so I stopped before guessing or changing code.",
+  "questions": [
+    {
+      "id": "insurance-poc-request",
+      "text": "Please provide the full ZF-31 ticket or attachment that defines the exact Insurance-POC behavior to change, and include its acceptance criteria.",
+      "options": [],
+      "why": "Without the ticket body or attachment, I cannot determine who needs what, identify the correct modules, or produce a reliable implementation triage.",
+      "kind": "context_request"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".zerovity/out/triage.md",
+      "type": "markdown"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "file",
+      "note": ".zerovity/context/CONTEXT.md contains only payments security policy and payout glossary items."
+    },
+    {
+      "type": "file",
+      "note": ".zerovity/run/INSTRUCTIONS.md contains the work-item title but no request body or links."
+    },
+    {
+      "type": "search",
+      "command": "rg Insurance|insurance|POC|<<<ticket|<<<ticket-attachment|ZF-31",
+      "exitCode": 0,
+      "note": "No ticket or attachment content was found."
+    },
+    {
+      "type": "search",
+      "command": "git status and top-level file listing",
+      "exitCode": 0,
+      "note": "Confirmed the repository state and identified the claims, auth, notification, gateway, and frontend modules."
+    }
+  ],
+  "repos": [
+    {
+      "repo": "nirajameta/digital-claims-app",
+      "changed": false,
+      "validation": "skipped",
+      "note": "No implementation work was possible without a defined request."
+    }
+  ],
+  "testCoverage": {
+    "run": [],
+    "skipped": [
+      {
+        "test": "Repository test suite",
+        "reason": "No requested behavior or defect was supplied, so no reproduction or targeted test exists."
+      }
+    ]
+  },
+  "recommendation": "revise",
+  "findings": [
+    {
+      "severity": "high",
+      "text": "The requested behavior and acceptance criteria are missing, making implementation unsafe to infer."
+    }
+  ],
+  "triage": {
+    "complexity": "M",
+    "risk": "high",
+    "skipSpec": false
+  },
+  "pathsTouched": [],
+  "tasks": [],
+  "knowledgeRefs": [
+    {
+      "id": "01M9HTQPYBKV2B4W94EP2JZWT7",
+      "version": "1",
+      "usedFor": "Payments security and audit policy context"
+    },
+    {
+      "id": "01M9HTQPY9QHGGYP1DGP5YCX0J",
+      "version": "1",
+      "usedFor": "Payout glossary context"
+    }
+  ],
+  "guardrails": {
+    "ran": false,
+    "findings": []
+  }
+}
