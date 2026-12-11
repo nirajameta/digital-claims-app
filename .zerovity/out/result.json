@@ -1,6 +1,6 @@
 {
   "status": "blocked",
-  "summary": "The Insurance-POC repository is identifiable, but ZF-31 has no ticket or acceptance criteria. The only completed architecture attachment describes Zerovity Researcher, not the Insurance Claim App, so the work item is blocked by contradictory/missing requirements.",
+  "summary": "ZF-31 has no implementable ticket or acceptance criteria. The completed architecture attachment describes Zerovity Researcher, not the Insurance Claim App, and the original template remains unfilled.",
   "questions": [],
   "artifacts": [
     {
@@ -11,7 +11,7 @@
   "evidence": [
     {
       "type": "file",
-      "note": ".zerovity/context/CONTEXT.md identifies a project-architecture template and a completed Zerovity Researcher architecture attachment."
+      "note": ".zerovity/context/CONTEXT.md contains one unfilled template and one completed architecture for a different application."
     },
     {
       "type": "file",
@@ -21,7 +21,7 @@
       "type": "search",
       "command": "find ticket, attachment, architecture, patch, and diff files; rg ZF-31 and Zerovity",
       "exitCode": 0,
-      "note": "No ZF-31 ticket or Insurance-POC architecture target was found."
+      "note": "No ZF-31 ticket or Insurance-POC implementation target was found."
     }
   ],
   "repos": [
@@ -45,7 +45,7 @@
   "findings": [
     {
       "severity": "critical",
-      "text": "The supplied completed architecture attachment belongs to Zerovity Researcher and contradicts ZF-31's Insurance-POC repository."
+      "text": "The completed architecture attachment belongs to Zerovity Researcher and contradicts ZF-31's Insurance-POC repository."
     },
     {
       "severity": "high",
