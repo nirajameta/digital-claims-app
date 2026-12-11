@@ -1,12 +1,12 @@
 {
   "status": "needs_input",
-  "summary": "I found the Insurance-POC repository and mapped its main claim submission flow, but ZF-31 has no ticket body, linked ticket, attachment, or acceptance criteria in the provided context. The exact requested outcome is therefore unknown, so I stopped before guessing or changing code.",
+  "summary": "I found the Insurance-POC repository and mapped its main claim submission flow. The only attached artifact is an unfilled project architecture template, so ZF-31 still has no implementable behavior or acceptance criteria; I stopped before guessing or changing code.",
   "questions": [
     {
-      "id": "insurance-poc-request",
-      "text": "Please provide the full ZF-31 ticket or attachment that defines the exact Insurance-POC behavior to change, and include its acceptance criteria.",
+      "id": "insurance-poc-architecture-and-request",
+      "text": "Please provide the full ZF-31 requirement and acceptance criteria, plus a completed project-architecture.md rather than the current unfilled template.",
       "options": [],
-      "why": "Without the ticket body or attachment, I cannot determine who needs what, identify the correct modules, or produce a reliable implementation triage.",
+      "why": "The current attachment does not state a behavior to change or fill in the project purpose, users, stack, infrastructure, or ownership; these facts are needed to identify the correct modules and produce a reliable triage.",
       "kind": "context_request"
     }
   ],
@@ -19,23 +19,21 @@
   "evidence": [
     {
       "type": "file",
-      "note": ".zerovity/context/CONTEXT.md contains only payments security policy and payout glossary items."
+      "note": ".zerovity/context/CONTEXT.md contains a project-architecture.md template with placeholders instead of filled requirements."
     },
     {
       "type": "file",
-      "note": ".zerovity/run/INSTRUCTIONS.md contains the work-item title but no request body or links."
+      "note": ".zerovity/run/INSTRUCTIONS.md identifies ZF-31 as Insurance-POC but provides no ticket body or acceptance criteria."
+    },
+    {
+      "type": "file",
+      "note": "README.md describes the existing React, gateway, FastAPI, PostgreSQL, and Redis architecture."
     },
     {
       "type": "search",
-      "command": "rg Insurance|insurance|POC|<<<ticket|<<<ticket-attachment|ZF-31",
+      "command": "find . for ticket, attachment, architecture, patch, and diff files",
       "exitCode": 0,
-      "note": "No ticket or attachment content was found."
-    },
-    {
-      "type": "search",
-      "command": "git status and top-level file listing",
-      "exitCode": 0,
-      "note": "Confirmed the repository state and identified the claims, auth, notification, gateway, and frontend modules."
+      "note": "No separate ticket or completed architecture file was found."
     }
   ],
   "repos": [
@@ -60,6 +58,10 @@
     {
       "severity": "high",
       "text": "The requested behavior and acceptance criteria are missing, making implementation unsafe to infer."
+    },
+    {
+      "severity": "medium",
+      "text": "The attached project-architecture.md is an unfilled template and cannot establish project purpose, users, technology, infrastructure, or ownership."
     }
   ],
   "triage": {
@@ -79,6 +81,11 @@
       "id": "01M9HTQPY9QHGGYP1DGP5YCX0J",
       "version": "1",
       "usedFor": "Payout glossary context"
+    },
+    {
+      "id": "01M9HZJNZKJ47PS2A7Q1V100EV",
+      "version": "1",
+      "usedFor": "Project architecture attachment; currently an unfilled template"
     }
   ],
   "guardrails": {
