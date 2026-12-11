@@ -2,17 +2,17 @@
 
 ## Summary
 
-The requested artifact is now available, but `project-architecture.md` is an unfilled architecture template rather than an implementation request or acceptance criterion. ZF-31 therefore still does not define who needs a change, what behavior should change, or how success is measured.
+ZF-31 provides an insurance POC repository and a project-name mismatch in its second attachment: `project-architecture copy.md` describes "Zerovity Researcher," not the Insurance Claim App. The resulting context still has no ticket, desired behavior, or acceptance criteria, so no checked story can be produced.
 
 ## Evidence
 
-- `.zerovity/context/CONTEXT.md`: contains the payments security policy, the `Payout` glossary, and `project-architecture.md` with placeholders such as "Project Name", "Purpose of the project", "Who uses it", and blank technology fields.
+- `.zerovity/context/CONTEXT.md`: contains the payments security policy, the `Payout` glossary, an unfilled `project-architecture.md`, and a completed `project-architecture copy.md` for "Zerovity Researcher."
 - `.zerovity/run/INSTRUCTIONS.md`: identifies ZF-31 as "Insurance-POC" but provides no ticket or acceptance criteria.
-- `README.md`: describes the existing portal, claim submission, document upload, authentication, and Redis confirmation tasks.
+- `README.md`: describes the existing Insurance Claim App, including claim submission, document upload, authentication, and Redis confirmation tasks.
 - `backend/services/claims-service/app/routers/claims.py`: claim submission, document validation/storage, and event publication entry point.
 - `frontend/src/pages/SubmitClaim.tsx`: claim form and document upload UI.
 - `backend/services/notification-service/app/consumer.py`: receives claim-submitted events.
-- No separate ticket file, completed architecture document, code-graph brief, or defect reproduction target was found under `.zerovity/` or the repository. No test suite files were found.
+- No ZF-31 ticket or completed Insurance-POC architecture document was found. No code-graph brief, defect reproduction target, or test suite files were found.
 - Graph tools for the code-graph workflow were not available; repository reading was used as the fallback.
 
 ## Complexity and risk
@@ -23,10 +23,10 @@ The requested artifact is now available, but `project-architecture.md` is an unf
 ## Gaps
 
 - The actual requested behavior is missing; ZF-31 is not described beyond the title "Insurance-POC."
-- The architecture attachment is only a template, so project purpose, users, stack, repository structure, infrastructure, CI/CD, monitoring, and ownership are unresolved.
+- The completed attachment is for Zerovity Researcher, a different project, and conflicts with ZF-31 and `README.md`.
 - No acceptance criteria, edge cases, success measure, owner, or target scope are supplied.
 - It is unclear whether claim amounts are estimates or regulated payouts/refunds, and which audit requirements apply.
 
 ## Recommendation
 
-Stop in `needs_input` and obtain the complete ZF-31 requirement plus a completed architecture document or implementation target. Re-run repository and graph analysis once they are supplied; do not create a spec or change production code until the requested behavior is known.
+Blocked: a person must supply the actual ZF-31 ticket and a completed Insurance-POC architecture document or other implementation target. Do not infer requirements from the unrelated Zerovity Researcher attachment.
